@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Secret Creator Brief</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Concept: FlavCity-style single card: gradient header, dark tab bar, per-product color worlds, numbered cards. Single look by choice. */
+:root{color-scheme:light;--ink:#101828;--page:#f6f9fd;--navy:#002d72;--peri:#abc1e1;--navbg:#ffffff;--navtx:#002d72;--gold:#002d72}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Kumbh Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);line-height:1.55;padding-block:24px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.container{max-width:1110px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,45,114,.16);overflow:hidden}
+.header{background:linear-gradient(135deg,#abc1e1,#d6e4f7);color:#002d72;text-align:center;padding:34px 20px}
+.header h1{font-size:2em;font-weight:800}
+.header p{opacity:.85;margin-top:6px}
+.nav-bar{background:#fff;display:flex;overflow-x:auto;gap:6px;padding:10px 12px;border-bottom:1px solid #d6e2f3}
+.nav-bar a{padding:9px 16px;color:var(--navtx);text-decoration:none;font-weight:700;font-size:.84em;white-space:nowrap;border-radius:99px}
+.nav-bar a:hover{background:#e4edf9}
+.nav-bar a.on{color:#fff;background:#002d72}
+.sec{display:none;background:var(--bg)}
+.sec.on{display:block}
+.wrap{padding:26px 18px 18px}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.78em;font-weight:800;letter-spacing:2px;color:var(--accent);margin-bottom:18px;text-transform:uppercase}
+.eyebrow span{height:1px;width:60px;background:var(--accent);opacity:.4}
+.hero{background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;border-radius:22px;padding:26px 22px 28px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.18);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.hl{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.pill{background:#fff;color:var(--accent);font-weight:800;font-size:.85em;padding:6px 14px;border-radius:20px}
+.sub{opacity:.9;font-size:.9em}
+.hero h2{text-shadow:0 2px 10px rgba(0,0,0,.18);font-size:1.75em;line-height:1.2;font-weight:800;margin-bottom:12px;text-wrap:balance}
+.lead{font-size:1em;opacity:.95;max-width:56ch;margin-bottom:16px}
+.badge{display:inline-block;background:#fff;color:#002d72;font-weight:700;font-size:.85em;padding:9px 16px;border-radius:20px}
+.art{width:230px;height:260px;border-radius:14px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.art .big{font-size:78px;line-height:1}
+.art b{font-size:1.15em;font-weight:800}
+.art small{font-size:.8em;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border-radius:20px;padding:20px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);min-width:0}
+.grid .card{margin-bottom:0}
+.card h3{display:flex;align-items:center;gap:10px;font-size:1.15em;margin-bottom:14px;color:var(--ink)}
+.card h3 b{background:var(--accent);color:#fff;font-size:.62em;padding:5px 7px;border-radius:7px}
+.card p{margin-bottom:10px;font-size:.95em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--chip);border-radius:14px;padding:14px 8px;text-align:center;min-width:0}
+.stat .n{font-size:1.5em;font-weight:800;color:var(--accent);line-height:1.2}
+.stat .l{font-weight:700;font-size:.85em}
+.stat .c{font-size:.75em;opacity:.75}
+.items{display:grid;gap:10px}
+.item{background:var(--chip);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;min-width:0}
+.item .ic{font-size:1.5em;line-height:1.2;flex:none}
+.item b{display:block;font-size:.98em}
+.item span{font-size:.88em;opacity:.85;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:20px;padding:7px 13px;font-size:.88em;font-weight:600}
+.note{background:var(--chip);border-left:4px solid var(--accent);border-radius:10px;padding:11px 14px;font-size:.9em;margin-top:10px}
+.tip{background:linear-gradient(135deg,var(--cre1),var(--cre2));color:#fff;border-radius:14px;padding:14px 16px;font-size:.92em;margin-top:12px}
+.tip b{display:block;margin-bottom:2px}
+.ideas{display:grid;gap:10px}
+.idea{background:var(--chip);border-radius:14px;padding:12px 14px;font-size:.92em}
+.idea b{color:var(--accent)}
+.hook{background:#fff;border:2px dashed var(--accent);border-radius:14px;padding:10px 14px;font-weight:600;font-style:italic;font-size:.92em}
+.cards3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pc{background:var(--chip);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.pc .em{font-size:2.2em;line-height:1}
+.pc b{font-size:1.02em}
+.pc span{font-size:.84em;opacity:.85}
+.pc .go{font-weight:800;color:var(--accent);opacity:1;margin-top:auto}
+.tw{overflow-x:auto;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88em}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top}
+th{font-size:.74em;letter-spacing:.06em;text-transform:uppercase;background:var(--chip)}
+.do{background:#e6f6ec}.dont{background:#fde7ea}
+.do h3 b{background:#1d7a52}.dont h3 b{background:#b3263e}
+ul{padding-left:18px}li{margin:5px 0}
+a{color:var(--accent);font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:6px 4px 4px;flex-wrap:wrap}
+.pager a{text-decoration:none;background:#002d72;color:#fff;padding:8px 14px;border-radius:20px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.foot{text-align:center;font-size:.78em;padding:16px 18px 22px;background:#002d72;color:#c9d8f0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.art{width:100%;height:170px;flex-direction:row}.art .big{font-size:54px}.header h1{font-size:1.5em}}
+</style>
+</head>
+<body>
+
+
+<div class="container">
+ <div class="header"><h1>Secret Creator Brief</h1><p>Pattern x Secret · Four new 3-pack products · Dec 2026</p></div>
+ <div class="nav-bar" id="nav"></div>
+ <div id="pages"></div>
+ <div class="foot">Claim wording, footnotes and pricing are confirmed before launch and sent with your sample kit.</div>
+</div>
+
+<script>
+var T={ov:{c1:'#002d72',c2:'#4f86d6',accent:'#002d72',bg:'#e4edf9',card:'#ffffff',chip:'#eef4fc',cre1:'#002d72',cre2:'#3f74c4'}};
+var P=[
+{id:'cozy-caramel',em:'🍯',name:'Cozy Caramel',full:'Secret Clinical Invisible Solid, Cozy Caramel',pack:'3-pack of 2.6 oz solids',tag:'Limited scent',
+ t:{c1:'#b0601f',c2:'#e3a24e',accent:'#a4491c',bg:'#e4edf9',card:'#ffffff',chip:'#eef4fc',cre1:'#8f3d17',cre2:'#c9702a'},
+ intro:'A 3-pack of invisible solids that smells like warm caramel and has pro-hyaluronic acid in it. Deodorant that sits next to your serum.',
+ who:'Scent and skincare lovers',
+ stats:[['100HR','Invisible solid','protection'],['Rx','Strength','stress, heat, hormonal sweat'],['3','Solids','2.6 oz each'],['HA','Pro-hyaluronic','helps skin barrier†']],
+ kp:[['🍯','Smells like cozy caramel','Limited scent. Say it as a scent, never as a taste.'],['💧','Pro-hyaluronic acid','Helps the skin barrier († and ++ apply).'],['🛡️','Rx strength sweat protection','For stress, heat and hormonal sweat.'],['✨','100HR invisible solid','No white marks, easy to apply.']],
+ claims:'100HR invisible solid; Rx strength sweat protection for stress, heat and hormonal sweat; with pro-hyaluronic acid; helps skin barrier',keep:'Keep the † and ++ footnotes with the claim. Exact wording is supplied with your kit.',
+ hooks:['My deodorant smells like warm caramel, and it has skincare in it.','A 3-pack of the caramel deodorant I can\'t stop smelling.','Pro-hyaluronic acid in a deodorant? Let me show you.','POV: your underarm routine finally smells this good.','This scent is limited, so I\'m telling you now.'],
+ ideas:[['Blind scent test','Close your eyes, smell each, describe it in three words. One take, scent first.'],['Skincare shelf swap','Get-ready-with-me. Place the deodorant after serum and moisturizer and explain pro-hyaluronic acid in one sentence.'],['Split the 3-pack','Show the value and who gets the other two.']],
+ film:[['🎨','Visual hook','Blue-and-cream box, copper sparkle, caramel imagery'],['🎬','Demo moment','Smell reaction, shelf styling next to skincare'],['🛒','Why viewers act','Limited scent plus a deal on Shop']],
+ shot:'Caramel and sparkle details next to your skincare shelf.',text:'Product name and "3-pack"; one claim exactly as on pack with its qualifier; "Limited scent".'},
+{id:'berry-bright',em:'🫐',name:'Berry Bright',full:'Weightless Dry Spray, Berry Bright',pack:'3-pack of 4.1 oz sprays',tag:'Limited scent',
+ t:{c1:'#b3123f',c2:'#ee5f8c',accent:'#b3123f',bg:'#e4edf9',card:'#ffffff',chip:'#eef4fc',cre1:'#8e0f33',cre2:'#d63a6a'},
+ intro:'A 3-pack of weightless dry sprays that smell like fresh berries. Easy on the go, with pro-hyaluronic acid.',
+ who:'On-the-go, busy routines',
+ stats:[['72HR','Invisible','protection'],['3','Sprays','4.1 oz each'],['0','Rubbing','just spray'],['HA','Pro-hyaluronic','in the formula']],
+ kp:[['🫐','Smells like fresh berries','Limited scent.'],['👜','Easy, on-the-go spray','Lives in the bag, the gym locker and the desk.'],['🪶','Weightless dry spray','Light on skin, quick to apply.'],['🛡️','72HR invisible protection','With pro-hyaluronic acid.']],
+ claims:'72HR invisible protection; weightless dry spray; with pro-hyaluronic acid',keep:'Use the exact pack wording. Footnotes are supplied with your kit.',
+ hooks:['The one spray I keep in my bag. It smells like fresh berries.','Deodorant that takes three seconds, no rubbing.','3 sprays: one for the bag, the gym and the desk.','Weightless spray with pro-hyaluronic acid and a berry scent.','Limited scent, and it lives in my gym bag now.'],
+ ideas:[['What\'s in my bag','The grab-and-go item in a work bag, gym bag or travel pouch.'],['Blind scent test','Close your eyes, spray, describe it in three words.'],['Skincare shelf swap','Place it after serum and moisturizer.'],['Split the 3-pack','Show the value and who gets the other two.']],
+ film:[['🎨','Visual hook','Red cap, berry-and-cream label, fruit props'],['🎬','Demo moment','One-hand spray in a bag or on the move'],['🛒','Why viewers act','Limited scent plus a deal on Shop']],
+ shot:'Spray in a bag or on the move.',text:'Product name and "3-pack"; one claim exactly as on pack with its qualifier; "Limited scent".'},
+{id:'cooling-mist',em:'🧊',name:'Cooling Deo Mist',full:'Whole Body Cooling Deo Mist, Relaxing Lavender',pack:'3-pack of 6.2 oz mists',tag:'New',
+ t:{c1:'#3f5fd0',c2:'#8aa8f5',accent:'#3a52c4',bg:'#e4edf9',card:'#ffffff',chip:'#eef4fc',cre1:'#2b3f9e',cre2:'#6b86e6'},
+ intro:'A 3-pack of all-over cooling mists in Relaxing Lavender. Cools skin by 10°F* for an instant refresh, aluminum-free.',
+ who:'Workout, overheated and midlife shoppers',
+ stats:[['10°F*','Instant cool','on skin'],['24HR','Odor','protection'],['6.2oz','Each mist','3 in the pack'],['0','Aluminum','aluminum-free']],
+ kp:[['🧊','Instantly cools skin by 10°F*','A quick refresh. Show the asterisk on screen.'],['🌬️','Continuous all-over spray','Arms, neck, legs, not just underarms.'],['🌿','Aluminum-free formula','A deodorant, so no sweat-reduction claims.'],['💜','Relaxing Lavender scent','24HR odor protection.']],
+ claims:'Instantly cools skin by 10°F; 24HR odor protection; aluminum-free; Relaxing Lavender',keep:'Show the asterisk and "*Measure of skin temperature after application" on screen for as long as the claim shows. It is a deodorant: no sweat-reduction claims.',
+ extra:'Hot flashes and menopause: share the mist honestly as a feeling ("such a relief when I\'m overheated"). Never say it treats or helps with hot flashes or menopause, in speech, on-screen text, captions or hashtags.',
+ hooks:['This cools your skin by 10 degrees.* Watch me spray it after my workout.','Post-workout reset in one mist.','One continuous spray covers your whole body, not just your underarms.','3 cooling mists, one for every bag.','For the days you feel overheated and just need to cool down.'],
+ ideas:[['One-spray reset','After a workout, spray arms, neck and legs and react honestly. No thermometer or degree readings by creators.'],['Overheated moments','Hot car, packed train, crowded office, cooking over the stove. One mist, a visible exhale. No health claims.'],['Split the 3-pack','Show the value and who gets the other two.']],
+ film:[['🎨','Visual hook','Pale-blue trigger, lavender, ice and water droplets'],['🎬','Demo moment','Continuous all-over spray, instant cooling reaction after a workout'],['🛒','Why viewers act','An innovative deodorant with a cooling sensation, plus 3-pack value']],
+ shot:'Continuous spray across arms, neck or legs, then your reaction.',text:'Product name and "3-pack"; "Cools skin by 10°F*" with "*Measure of skin temperature after application" while the claim shows.'},
+{id:'new-year-reset',em:'💪',name:'New Year Reset',full:'Secret Clinical New Year Reset bundle',pack:'3-pack: Completely Clean, Powder Protection, Completely Clean trial size',tag:'Bundle',
+ t:{c1:'#14459a',c2:'#3f8be0',accent:'#14459a',bg:'#e4edf9',card:'#ffffff',chip:'#eef4fc',cre1:'#0e3275',cre2:'#2f74c8'},
+ intro:'New Year, New Sweat. A 3-pack for workouts, activity and stress: Completely Clean, Powder Protection and a Completely Clean trial size.',
+ who:'Active, new-routine shoppers',
+ stats:[['100HR','Completely Clean','protection'],['72HR','Powder Protection','invisible solid'],['3','Items','home, gym, travel'],['Rx','Strength†','Stress. Heat. Activity.']],
+ kp:[['💥','Rx strength sweat protection†','For Stress, Heat and Activity.'],['⏱️','100HR and 72HR','100HR on Completely Clean, 72HR on Powder Protection.'],['💧','Hyaluronic acid††','On Completely Clean only. Helps skin barrier.'],['🎒','Trial size for the bag','Gym bag, desk and travel.']],
+ claims:'Completely Clean: 100HR protection; Rx strength sweat protection† for Stress, Heat, Activity; hyaluronic acid helps skin barrier††. Powder Protection: 72HR invisible solid; clinically proven sweat protection',keep:'Keep the † and †† text with the claim. Never say "sweat-proof" or "stops all sweat", and no detox, weight or body-change language.',
+ hooks:['Resolution season is sweat season. Here\'s my deodorant reset.','Stress, heat, activity: the three things that make me sweat, and the three in my bag.','Day one back at the gym, bag stocked.','New year, same stress. Rx strength sweat protection† that keeps up.','New workout plan, new deodorant plan: home, gym, travel.'],
+ ideas:[['Gym restart bag','Pack the bag on camera, then the post-workout swipe and reaction.'],['Stress, Heat, Activity day','One day, three moments (tense meeting, hot commute or hot yoga, workout), one product each.'],['Split the 3-pack','Show the value and who gets the other two.']],
+ film:[['🎨','Visual hook','Blue Clinical boxes, Stress / Heat / Activity trio, trial size next to full size'],['🎬','Demo moment','Gym-bag pack-up, three-moment day, swipe and reaction'],['🛒','Why viewers act','New-year routine timing plus a bundle deal']],
+ shot:'Gym-bag pack-up and a workout moment. Show the trial size as a trial size.',text:'Product name and "3-pack"; "Stress. Heat. Activity."; one claim exactly as on pack with its † footnote.'}
+];
+var E=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var st=function(t){return Object.keys(t).map(function(k){return '--'+k+':'+t[k]}).join(';')};
+var li=function(a){return '<ul>'+a.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>'};
+function eyebrow(t){return '<div class="eyebrow"><span></span>'+t+'<span></span></div>'}
+function sec(id,theme,body){return '<section class="sec" id="'+id+'" style="'+st(theme)+'"><div class="wrap">'+body+'</div></section>'}
+function hero(pill,sub,h,lead,badge,art){return '<div class="hero"><div><div class="hl"><span class="pill">'+pill+'</span><span class="sub">'+sub+'</span></div><h2>'+h+'</h2><p class="lead">'+lead+'</p><span class="badge">'+badge+'</span></div>'+(art||'')+'</div>'}
+function card(n,t,b,cls){return '<div class="card '+(cls||'')+'"><h3><b>'+n+'</b>'+t+'</h3>'+b+'</div>'}
+function items(a){return '<div class="items">'+a.map(function(x){return '<div class="item"><div class="ic">'+x[0]+'</div><div><b>'+E(x[1])+'</b><span>'+E(x[2])+'</span></div></div>'}).join('')+'</div>'}
+function pager(i){var p=P[i-1],n=P[i+1];return '<div class="pager"><span>'+(p?'<a href="#'+p.id+'">← '+p.name+'</a>':'<a href="#overview">← Overview</a>')+'</span><span>'+(n?'<a href="#'+n.id+'">'+n.name+' →</a>':'<a href="#inspiration">Inspiration →</a>')+'</span></div>'}
+
+function overview(){
+ return sec('overview',T.ov,eyebrow('Creator brief')+
+ hero('Secret','Deodorant · TikTok Shop','Four new 3-packs. One confident, scent-first story. 💜','Film short, scent-and-skincare-led videos for Cozy Caramel, Berry Bright and the Cooling Deo Mist, plus the Clinical New Year Reset bundle for workouts, activity and stress. No holiday theme anywhere.','✨ Always show all three units and say "3-pack"','<div class="art"><div class="big">🍯🫐🧊</div><b>3-pack, always</b><small>never a single</small></div>')+
+ '<div class="grid">'+
+ card('01','Quick facts','<div class="stats"><div class="stat"><div class="n">4</div><div class="l">New products</div><div class="c">all 3-packs</div></div><div class="stat"><div class="n">15–30s</div><div class="l">Video length</div><div class="c">up to 45s for routines</div></div><div class="stat"><div class="n">9:16</div><div class="l">Vertical</div><div class="c">1080 x 1920</div></div><div class="stat"><div class="n">2s</div><div class="l">Hook window</div><div class="c">product in hand by 3s</div></div></div>')+
+ card('02','Brand voice',items([['💬','Confident woman, talking to a friend','Warm, sure of herself, a little playful, never preachy.'],['🧴','Deodorant is skincare','Pro-hyaluronic acid sits next to the serum.'],['🚫','No holiday framing','No gift guides or stocking stuffers.']]))+
+ '</div><div style="height:16px"></div>'+
+ card('03','The four products','<div class="cards3">'+P.map(function(p){return '<a class="pc" style="--chip:'+p.t.chip+';--accent:'+p.t.accent+'" href="#'+p.id+'"><span class="em">'+p.em+'</span><b>'+p.name+'</b><span>'+E(p.pack)+'</span><span>'+E(p.intro)+'</span><span class="go">View brief →</span></a>'}).join('')+'</div>')+
+ card('04','At a glance','<div class="tw"><table><thead><tr><th>Product</th><th>Core angle</th><th>Audience</th></tr></thead><tbody>'+P.map(function(p){return '<tr><td><b>'+p.name+'</b><br>'+E(p.pack)+'</td><td>'+E(p.intro)+'</td><td>'+E(p.who)+'</td></tr>'}).join('')+'</tbody></table></div>')+
+ '<div class="pager"><span></span><a href="#guidelines">Guidelines →</a></div>')
+}
+function guidelines(){
+ return sec('guidelines',T.ov,eyebrow('General guidance')+
+ hero('Guidelines','Voice, content, claims','How to sound, what to say, what to skip','Sound like a confident woman talking to a friend about something she genuinely likes. If the line would sit well in a skincare review or a favorite-perfume post, it fits. If it sounds like a pharmacy ad or a seasonal promo, rewrite it.','🎤 Short sentences, plain words')+
+ card('01','Brand voice and tone',li(['Lead with how it smells and feels: warm, buttery caramel; juicy mixed berries; cool, calming lavender.','Treat deodorant like part of the skincare routine.','Confident, not clinical. The pack carries the technical language.','Inclusive and body-positive. Talk about the woman, not her "problem areas."','New Year Reset bundle: same voice, more energy. Routine, not self-improvement or body change.','No profanity, no discriminatory or body-shaming remarks.']))+
+ '<div class="grid">'+
+ card('02','Do',li(['Show the real, full-size product in hand at true scale. Earlier videos used AI to make a mini look full-size and lowered the shop\'s SPS score.','Say it is a 3-pack and show all three units, never a single.','Show the label and say the product name on camera.','Use TikTok\'s content disclosure toggle and #ad.','Speak from your own experience and use as directed.']),'do')+
+ card('03','Don\'t',li(['No competitor brand names, comparisons or put-downs, including natural or aluminum-free brands.','No holiday, gift-guide or stocking-stuffer framing.','No medical claims. Do not say any product treats, relieves, cures or prevents hot flashes, menopause symptoms, skin conditions or any health issue.','No suggestion that a product is edible. Scent talk only.','No AI-altered product size, fake before-and-afters, staged sweat-stain shock content or invented testimonials.','No guaranteed results, no invented numbers, no creator-run temperature tests that state degrees.']),'dont')+
+ '</div><div style="height:16px"></div>'+
+ card('04','Claims you may use, as on pack','<div class="tw"><table><thead><tr><th>Product</th><th>Claims</th><th>Must stay attached</th></tr></thead><tbody>'+P.map(function(p){return '<tr><td><b>'+p.name+'</b></td><td>'+E(p.claims)+'</td><td>'+E(p.keep)+'</td></tr>'}).join('')+'</tbody></table></div><div class="note">Legal: use #ad via the disclosure toggle. "Limited scent" is fine for Cozy Caramel and Berry Bright, but no countdown or scarcity claims until we confirm inventory and an end date.</div>')+
+ card('05','Formats to avoid',li(['Holiday, gift-guide and stocking-stuffer formats.','AI-generated or AI-resized product footage; fake or staged before-and-afters.','Taste tests or anything implying the products are edible.','Shock, shame or sweat-stain grossness trends.','Named competitor comparisons and "dupe" formats.','Medical or symptom testimonials, including hot-flash storytelling presented as a treatment.','Detox, weight-loss and "new body" framing for the New Year bundle.','Trending commercial audio that blocks Spark Ads.']))+
+ '<div class="pager"><a href="#overview">← Overview</a><a href="#filming">Filming →</a></div>')
+}
+function filming(){
+ var r=[['⏱️','Length','15 to 30 seconds. Up to 45 seconds for a scent-test or routine format. Hook in the first two seconds, product in hand by second three.'],['📱','Format','9:16 vertical, 1080 x 1920, soft natural or ring light, steady framing, clean captions.'],['🎵','Music','TikTok Commercial Music Library or your own voiceover, so the video can be boosted with Spark Ads. No trending commercial tracks.'],['#️⃣','Hashtags','#secretdeodorant #tiktokshopfinds #ad, plus #secretclinical for Cozy Caramel and the New Year Reset bundle.'],['🛒','Call to action','Tap the product link. Name the deal only after pricing is confirmed.'],['📦','Product images','Film the physical products from your sample kit at true scale. Approved packshots are shared with the creator folder before launch.']];
+ return sec('filming',T.ov,eyebrow('Filming direction')+
+ hero('Filming','Shots, text, format','Film it like this','Hook in two seconds, product in hand by three, all three units on screen, honest reaction, cart link at the end.','🎬 5 must-show shots')+
+ '<div class="grid">'+
+ card('01','Must-show shots',items([['1️⃣','All three units','In hand at true scale.'],['2️⃣','Label close-up','With the product name.'],['3️⃣','The product in use','As directed.'],['4️⃣','Your honest reaction','Scent or feel, on camera.'],['5️⃣','Closing shot','All three units with the cart link visible.']]))+
+ card('02','Required on-screen text',items([['🏷️','Product name and "3-pack"',''],['📝','One claim exactly as on pack','With its qualifier.'],['⏳','"Limited scent"','Cozy Caramel and Berry Bright.'],['🧊','"Cools skin by 10°F*"','Plus "*Measure of skin temperature after application" for as long as the claim shows.'],['💪','"Stress. Heat. Activity."','New Year Reset.'],['📢','#ad','Via the disclosure toggle.']]))+
+ '</div><div style="height:16px"></div>'+
+ card('03','Format and rules',items(r))+
+ card('04','Shot ideas by product','<div class="cards3">'+P.map(function(p){return '<div class="pc" style="--chip:'+p.t.chip+'"><span class="em">'+p.em+'</span><b>'+p.name+'</b><span>'+E(p.shot)+'</span></div>'}).join('')+'</div>')+
+ '<div class="pager"><a href="#guidelines">← Guidelines</a><a href="#cozy-caramel">Cozy Caramel →</a></div>')
+}
+function product(p,i){
+ return sec(p.id,p.t,eyebrow('Creator brief')+
+ hero('Secret','Product '+(i+1)+' of 4 · '+p.tag,E(p.name)+' '+p.em,E(p.intro),'🎯 '+E(p.who),'<div class="art"><div class="big">'+p.em+'</div><b>'+E(p.name)+'</b><small>'+E(p.pack)+'</small></div>')+
+ '<div class="grid">'+
+ card('01','Key selling points','<div class="stats">'+p.stats.map(function(s){return '<div class="stat"><div class="n">'+E(s[0])+'</div><div class="l">'+E(s[1])+'</div><div class="c">'+E(s[2])+'</div></div>'}).join('')+'</div><div style="height:12px"></div>'+items(p.kp))+
+ card('02','Why it\'s film-worthy',items(p.film)+'<div class="tip"><b>💡 Filming tip</b>'+E(p.shot)+'</div><div class="note"><b>On-screen text:</b> '+E(p.text)+'</div>')+
+ '</div><div style="height:16px"></div>'+
+ card('03','Claims you may use','<p>'+E(p.claims)+'</p><div class="note">'+E(p.keep)+'</div>'+(p.extra?'<div class="note"><b>Handle with care.</b> '+E(p.extra)+'</div>':''))+
+ card('04','Hook lines','<p>Say one in your first two seconds, and say "3-pack" in the hook or the first caption line.</p><div class="items">'+p.hooks.map(function(h){return '<div class="hook">"'+E(h)+'"</div>'}).join('')+'</div>')+
+ card('05','Pricing and promotion','<div class="stats"><div class="stat"><div class="n">To follow</div><div class="l">Price</div><div class="c">per 3-pack</div></div><div class="stat"><div class="n">To follow</div><div class="l">Promotion</div><div class="c">and end date</div></div><div class="stat"><div class="n">To follow</div><div class="l">Commission</div><div class="c">confirmed before launch</div></div></div><div class="note">Only name a deal on camera once the price and end date are confirmed. BFCM offers have ended, so leave discount language out of hooks and captions.</div>')+
+ card('06','Video ideas','<div class="ideas">'+p.ideas.map(function(x){return '<div class="idea"><b>'+E(x[0])+'.</b> '+E(x[1])+'</div>'}).join('')+'</div>')+
+ pager(i))
+}
+function inspiration(){
+ var v=[['@itsjustrhirhi','37s','88.2K','51 / $1,550','Price-shock opener ("Unreal how much it costs to not stink!"). Best seller of the five. Pair the hook with a scent reveal.','https://www.tiktok.com/@itsjustrhirhi/video/7710699401127234847'],['@joyofcouponing','30s','37.1K','5 / $152','Scent excitement opener ("Yes please!!"). Keep the energy, drop the holiday wording.','https://www.tiktok.com/@joyofcouponing/video/7711976102394121486'],['@allie.shuttle','30s','26.8K','15 / $456','Casual "necessity" framing in 30 seconds. Drop the stocking-stuffer angle.','https://www.tiktok.com/@allie.shuttle/video/7704116421655072031'],['@yourbffkera','32s','5.1K','2 / $53','"So fresh and so clean, clean" is a clean-scent hook that suits Completely Clean in the New Year bundle.','https://www.tiktok.com/@yourbffkera/video/7707749313220201741'],['@jennam4e','49s','8.0K','3 / $91','Limited-scent urgency plus price talk. Do not use scarcity wording until we confirm stock.','https://www.tiktok.com/@jennam4e/video/7711210112676941087']];
+ return sec('inspiration',T.ov,eyebrow('Creative inspiration')+
+ hero('Inspiration','Recent Secret videos','Borrow the pacing, not the script','Five recent videos on older Clinical bundles. Watch the openers and structure, then film your own version for the new products.','🔥 Best seller: price-shock opener')+
+ card('01','Videos that are working','<div class="tw"><table><thead><tr><th>Creator</th><th>Length</th><th>Plays</th><th>Units / est. GMV</th><th>What to borrow</th><th>Video</th></tr></thead><tbody>'+v.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+E(r[4])+'</td><td><a href="'+r[5]+'" target="_blank" rel="noopener">Watch</a></td></tr>'}).join('')+'</tbody></table></div><div class="note">Source: FastMoss shop and video data for the Secret shop, as of Dec 2, 2026. GMV is an estimate. These videos were boosted with ads, so read them as direction, not proof.</div>')+
+ card('02','Cooling Deo Mist 🧊','<p>No winning videos yet, so you set the pace. We are testing three hook styles: post-workout reset, all-over spray and overheated moments. Winning videos get boosted and shape the next brief.</p>')+
+ '<div class="pager"><a href="#new-year-reset">← New Year Reset</a><a href="#overview">Overview →</a></div>')
+}
+var PAGES=[['overview','Overview',overview],['guidelines','Guidelines',guidelines],['filming','Filming',filming]].concat(P.map(function(p,i){return [p.id,p.em+' '+p.name,function(){return product(p,i)}]})).concat([['inspiration','Inspiration',inspiration]]);
+document.getElementById('pages').innerHTML=PAGES.map(function(p){return p[2]()}).join('');
+document.getElementById('nav').innerHTML=PAGES.map(function(p){return '<a href="#'+p[0]+'" data-id="'+p[0]+'">'+p[1]+'</a>'}).join('');
+function show(){
+ var h=(location.hash||'#overview').slice(1);
+ if(!PAGES.some(function(p){return p[0]===h}))h='overview';
+ document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id===h)});
+ document.querySelectorAll('#nav a').forEach(function(a){var on=a.dataset.id===h;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+</script>
+
+</body>
+</html>
